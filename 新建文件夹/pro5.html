@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>了解更多 - 华北水利水电大学</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+      background: #f0f4f8;
+      color: #1e3a5f;
+      line-height: 1.6;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0b3d6b, #1a5b9c);
+      color: white;
+      padding: 35px 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+    .header h1 { font-size: 2.5rem; letter-spacing: 3px; margin-bottom: 8px; }
+    .header p { font-size: 1.2rem; opacity: 0.9; }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto 60px;
+      padding: 0 25px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: #0b3d6b;
+      margin-bottom: 30px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #d4a017;
+      display: inline-block;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 35px 20px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      border-bottom: 4px solid transparent;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 22px 40px rgba(0,0,0,0.12);
+      border-bottom-color: #d4a017;
+    }
+    .card .icon { font-size: 3.5rem; margin-bottom: 15px; }
+    .card h3 { font-size: 1.7rem; margin-bottom: 10px; color: #0b3d6b; }
+    .card p { color: #4a6279; }
+
+    /* 弹窗 */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: white;
+      max-width: 700px;
+      width: 90%;
+      border-radius: 24px;
+      padding: 40px 35px;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      animation: slideUp 0.35s ease;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px; right: 22px;
+      font-size: 2.2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #888;
+    }
+    .modal-close:hover { color: #0b3d6b; }
+    .modal h2 {
+      font-size: 2rem;
+      color: #0b3d6b;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #d4a017;
+      padding-bottom: 10px;
+    }
+    .detail-item { margin-bottom: 20px; }
+    .detail-item strong {
+      display: block;
+      font-size: 1.2rem;
+      color: #1a5b9c;
+      margin-bottom: 6px;
+    }
+    .detail-item p,
+    .detail-item li {
+      color: #2c3e50;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .modal ul { padding-left: 20px; margin-top: 8px; }
+    .modal ul li { margin-bottom: 6px; }
+    .alumni-img {
+      width: 80px;
+      height: 80px;
+      background: #dce4ec;
+      border-radius: 50%;
+      margin: 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #0b3d6b;
+    }
+
+    .footer {
+      background: #0b3d6b;
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>🔍 了解更多</h1>
+    <p>走进华水 · 发现更多精彩</p >
+  </header>
+
+  <div style="max-width:1100px; margin:20px auto 0; padding:0 25px;">
+    <a href="project.html" style="color:#0b3d6b; text-decoration:none; font-weight:600;">← 返回首页</a>
+  </div>
+
+  <div class="container">
+    <h2 class="section-title">探索华水</h2>
+    <div class="card-grid">
+      <div class="card" data-modal="history">
+        <div class="icon">📜</div>
+        <h3>历史沿革</h3>
+        <p>七十余载办学之路</p >
+      </div>
+      <div class="card" data-modal="campus">
+        <div class="icon">🏞️</div>
+        <h3>校园风光</h3>
+        <p>龙子湖畔与花园校区</p >
+      </div>
+      <div class="card" data-modal="alumni">
+        <div class="icon">🎓</div>
+        <h3>知名校友</h3>
+        <p>行业精英与时代栋梁</p >
+      </div>
+      <div class="card" data-modal="honor">
+        <div class="icon">🏆</div>
+        <h3>学校荣誉</h3>
+        <p>重要奖项与成就</p >
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：历史沿革 -->
+  <div class="modal" id="modal-history">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2>📜 历史沿革</h2>
+      <div class="detail-item">
+        <strong>1951年</strong>
+        <p>中央人民政府水利部在北京创建水利学校，是学校的前身。</p >
+      </div>
+      <div class="detail-item">
+        <strong>1958年</strong>
+        <p>北京水力发电学校、北京水力发电函授学院并入，成立北京水利水电学院。</p >
+      </div>
+      <div class="detail-item">
+        <strong>1978年</strong>
+        <p>更名为华北水利水电学院，成为水利部直属重点院校。</p >
+      </div>
+      <div class="detail-item">
+        <strong>1990年</strong>
+        <p>学校主体迁至河南省郑州市，开启在中原大地办学的新篇章。</p >
+      </div>
+      <div class="detail-item">
+        <strong>2013年</strong>
+        <p>经教育部批准，更名为华北水利水电大学，进入多科性大学发展阶段。</p >
+      </div>
+      <div class="detail-item">
+        <strong>今日华水</strong>
+        <p>省部共建、河南省特色骨干大学，正朝着特色鲜明的高水平水利水电大学目标迈进。</p >
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：校园风光 -->
+  <div class="modal" id="modal-campus">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2>🏞️ 校园风光</h2>
+      <div class="detail-item">
+        <strong>龙子湖校区</strong>
+        <p>位于郑东新区龙子湖高校园区，坐拥湖景，现代建筑与自然景观交融，是学校主校区，大部分本科生和研究生在此学习生活。</p >
+        <p>标志性建筑：龙子湖图书馆（获“鲁班奖”）、文体会堂、水韵楼等。</p >
+      </div>
+      <div class="detail-item">
+        <strong>花园校区</strong>
+        <p>位于郑州市北环路，绿树成荫，古朴雅致，承载了学校迁郑后的早期记忆，目前仍有部分学院和实验室。</p >
+      </div>
+      <div class="detail-item">
+        <strong>江淮校区</strong>
+        <p>位于信阳市罗山县，是学校拓展办学空间的新校区，环境优美，功能完善，承担部分专业低年级教学。</p >
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：知名校友 -->
+  <div class="modal" id="modal-alumni">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2>🎓 知名校友</h2>
+      <div class="detail-item">
+        <div class="alumni-img">👤</div>
+        <strong>陈厚群</strong>
+        <p>中国工程院院士，水工结构抗震专家，1950级校友。为我国水利工程抗震设计理论作出重要贡献。</p >
+      </div>
+      <div class="detail-item">
+        <div class="alumni-img">👤</div>
+        <strong>高而坤</strong>
+        <p>原水利部水资源管理司司长，教授级高工，长期从事水利规划与管理工作。</p >
+      </div>
+      <div class="detail-item">
+        <div class="alumni-img">👤</div>
+        <strong>刘汉东</strong>
+        <p>华北水利水电大学原副校长，岩土工程专家，享受国务院特殊津贴，为学校学科建设贡献卓著。</p >
+      </div>
+      <p style="color: #666; margin-top: 20px;">更多杰出校友在水利、电力、建筑、环保等领域为国家建设贡献力量……</p >
+    </div>
+  </div>
+
+  <!-- 弹窗：学校荣誉 -->
+  <div class="modal" id="modal-honor">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2>🏆 学校荣誉</h2>
+      <div class="detail-item">
+        <strong>国家级荣誉</strong>
+        <ul>
+          <li>全国毕业生就业典型经验高校（50强）</li>
+          <li>全国深化创新创业教育改革示范高校</li>
+          <li>国家“中西部高校基础能力建设工程”高校</li>
+        </ul>
+      </div>
+      <div class="detail-item">
+        <strong>学科与科研奖项</strong>
+        <ul>
+          <li>水利工程学科入选河南省“双一流”创建学科</li>
+          <li>获国家科技进步奖、省部级科技奖百余项</li>
+          <li>龙子湖校区图书馆工程荣获“鲁班奖”</li>
+        </ul>
+      </div>
+      <div class="detail-item">
+        <strong>文明校园</strong>
+        <p>连续多年获“河南省文明校园”称号，营造优良育人环境。</p >
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    © 2026 华北水利水电大学 版权所有 | 郑州市金水东路136号
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

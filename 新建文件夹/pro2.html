@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>招生就业 - 华北水利水电大学</title>
+    <style>
+        /* ===== 全局重置 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== 顶部栏 ===== */
+        .top-bar {
+            background: #003366;
+            color: #fff;
+            font-size: 14px;
+            padding: 8px 0;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar a {
+            color: #ddd;
+            margin-left: 18px;
+            transition: color 0.3s;
+        }
+
+        .top-bar a:hover {
+            color: #fff;
+        }
+
+        /* ===== 导航栏 ===== */
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #003366, #2e86c1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            color: #003366;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-menu a {
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #444;
+            transition: all 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: #003366;
+            color: #fff;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: #003366;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* ===== 页面 Banner ===== */
+        .page-banner {
+            background: linear-gradient(135deg, #003366 0%, #1a5276 50%, #2e86c1 100%);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-banner h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .page-banner p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .breadcrumb {
+            margin-top: 16px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .breadcrumb a {
+            color: #fff;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            margin: 0 8px;
+        }
+
+        /* ===== 快速统计 ===== */
+        .stat-banner {
+            padding: 50px 0;
+            background: #f8f9fa;
+        }
+
+        .stat-banner .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            text-align: center;
+        }
+
+        .stat-item {
+            background: #fff;
+            border-radius: 14px;
+            padding: 30px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .stat-item .num {
+            font-size: 40px;
+            font-weight: 700;
+            color: #003366;
+        }
+
+        .stat-item .num small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #888;
+        }
+
+        .stat-item .label {
+            font-size: 15px;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        /* ===== 内容区 ===== */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h3 {
+            font-size: 30px;
+            color: #003366;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 14px;
+        }
+
+        .section-title h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 4px;
+            background: #2e86c1;
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #888;
+            margin-top: 12px;
+            font-size: 16px;
+        }
+
+        .bg-light {
+            background: #f8f9fa;
+        }
+
+        /* ===== 招生简章卡片 ===== */
+        .notice-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 30px 35px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #2e86c1;
+            margin-bottom: 24px;
+            transition: box-shadow 0.3s;
+        }
+
+        .notice-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .notice-card .date {
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 6px;
+        }
+
+        .notice-card .tag {
+            display: inline-block;
+            padding: 2px 14px;
+            background: #e8f0fe;
+            color: #003366;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .notice-card h4 {
+            font-size: 18px;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .notice-card p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* ===== 招生计划表格 ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            font-size: 14px;
+        }
+
+        table thead {
+            background: #003366;
+            color: #fff;
+        }
+
+        table th {
+            padding: 14px 18px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 12px 18px;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        table tbody tr:hover {
+            background: #f0f7ff;
+        }
+
+        /* ===== 历年分数线 ===== */
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .score-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .score-card h4 {
+            font-size: 18px;
+            color: #003366;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .score-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 14px;
+        }
+
+        .score-row:last-child {
+            border-bottom: none;
+        }
+
+        .score-row .year {
+            color: #888;
+        }
+
+        .score-row .score {
+            font-weight: 600;
+            color: #003366;
+        }
+
+        /* ===== 政策列表 ===== */
+        .policy-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .policy-item {
+            background: #fff;
+            border-radius: 12px;
+            padding: 22px 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .policy-item:hover {
+            transform: translateX(6px);
+            box-shadow: 0 4px 16px rgba(0, 51, 102, 0.1);
+        }
+
+        .policy-item .icon {
+            font-size: 28px;
+            width: 50px;
+            height: 50px;
+            background: #e8f0fe;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .policy-item .info h4 {
+            font-size: 16px;
+            color: #222;
+        }
+
+        .policy-item .info p {
+            font-size: 13px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* ===== FAQ ===== */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #fff;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            color: #222;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #f8f9fa;
+        }
+
+        .faq-question .arrow {
+            font-size: 12px;
+            color: #aaa;
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            padding: 0 24px 18px;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+            display: none;
+        }
+
+        .faq-answer.open {
+            display: block;
+        }
+
+        /* ===== 联系方式 ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .contact-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 51, 102, 0.1);
+        }
+
+        .contact-card .icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .contact-card h4 {
+            font-size: 16px;
+            color: #003366;
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* ===== 页脚 ===== */
+        .footer {
+            background: #003366;
+            color: #ddd;
+            padding: 60px 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: #2e86c1;
+            border-radius: 2px;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            font-size: 14px;
+            line-height: 2.2;
+            color: #bbb;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 14px;
+            color: #999;
+        }
+
+        /* ===== 回到顶部 ===== */
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            background: #003366;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            z-index: 99;
+        }
+
+        .back-top:hover {
+            background: #1a5276;
+            transform: translateY(-3px);
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-menu.open {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .page-banner h2 {
+                font-size: 30px;
+            }
+
+            .section-title h3 {
+                font-size: 24px;
+            }
+
+            table th,
+            table td {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text h1 {
+                font-size: 18px;
+            }
+
+            .logo-text span {
+                display: none;
+            }
+
+            .page-banner h2 {
+                font-size: 24px;
+            }
+
+            .notice-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 顶部工具栏 ===== -->
+    <div class="top-bar">
+        <div class="container">
+            <span>📞 招生咨询：0371-8888-6666</span>
+            <div>
+                <a href="#">校园邮箱</a>
+                <a href="#">校园门户</a>
+                <a href="#">EN</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 导航栏 ===== -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">华</div>
+                <div class="logo-text">
+                    <h1>华北水利水电大学</h1>
+                    <span>North China University of Water Resources and Electric Power</span>
+                </div>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="project.html">首页</a>
+                <a href="#">学校概况</a>
+                <a href="pro.html">院系设置</a>
+                <a href="pro2.html" class="active">招生就业</a>
+                <a href="#">新闻中心</a>
+                <a href="#">校园文化</a>
+                <a href="#">联系我们</a>
+            </nav>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== 页面 Banner ===== -->
+    <section class="page-banner">
+        <div class="container">
+            <h2>🎓 招生就业</h2>
+            <p>欢迎报考华北水利水电大学，在这里遇见更好的自己</p>
+            <div class="breadcrumb">
+                <a href="project.html">首页</a>
+                <span>›</span>
+                <span>招生就业</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 快速统计 ===== -->
+    <section class="stat-banner">
+        <div class="container">
+            <div class="stat-item">
+                <div class="num">68</div>
+                <div class="label">本科招生专业</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">5800<small>+</small></div>
+                <div class="label">年度招生计划</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">31</div>
+                <div class="label">招生省份</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">93<small>%</small></div>
+                <div class="label">就业率</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">4000<small>+</small></div>
+                <div class="label">校企合作单位</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 招生简章 ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h3>📋 招生简章</h3>
+                <p>最新招生动态与通知公告</p>
+            </div>
+
+            <div class="notice-card">
+                <div class="date">📅 2026-06-20</div>
+                <span class="tag">招生章程</span>
+                <h4>华北水利水电大学2026年本科招生章程</h4>
+                <p>
+                    根据《中华人民共和国教育法》《中华人民共和国高等教育法》和教育部有关规定，
+                    结合学校实际情况，制定本章程。学校面向全国31个省（自治区、直辖市）招收本科生，
+                    招生计划以各省招生考试机构公布为准。
+                </p>
+            </div>
+
+            <div class="notice-card">
+                <div class="date">📅 2026-06-15</div>
+                <span class="tag">招生计划</span>
+                <h4>华北水利水电大学2026年分省分专业招生计划</h4>
+                <p>
+                    经教育部核准，2026年我校计划招收本科生5800人，其中河南省内计划招生3800人，
+                    省外计划招生2000人。具体分省分专业计划详见各省招生考试机构公布信息。
+                </p>
+            </div>
+
+            <div class="notice-card">
+                <div class="date">📅 2026-06-10</div>
+                <span class="tag">录取查询</span>
+                <h4>2026年高考录取结果查询系统已开通</h4>
+                <p>
+                    考生可登录我校招生信息网或关注微信公众号"华北水利水电大学招生办"，
+                    输入考生号和身份证号查询录取结果。
+                </p>
+            </div>
+
+            <div class="notice-card">
+                <div class="date">📅 2026-05-20</div>
+                <span class="tag">招生政策</span>
+                <h4>华北水利水电大学2026年农村专项计划招生简章</h4>
+                <p>
+                    为贯彻落实国家关于促进教育公平的政策，2026年我校继续面向农村和脱贫地区
+                    实施专项招生计划，计划招生120人。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 招生计划表 ===== -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h3>📊 招生计划（河南省）</h3>
+                <p>2026年本科招生计划一览（部分专业）</p>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>专业名称</th>
+                            <th>科类</th>
+                            <th>学制</th>
+                            <th>计划人数</th>
+                            <th>学费（元/年）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>水利水电工程</td>
+                            <td>理工</td>
+                            <td>四年</td>
+                            <td>120</td>
+                            <td>5500</td>
+                        </tr>
+                        <tr>
+                            <td>电气工程及其自动化</td>
+                            <td>理工</td>
+                            <td>四年</td>
+                            <td>100</td>
+                            <td>5500</td>
+                        </tr>
+                        <tr>
+                            <td>计算机科学与技术</td>
+                            <td>理工</td>
+                            <td>四年</td>
+                            <td>90</td>
+                            <td>5500</td>
+                        </tr>
+                        <tr>
+                            <td>机械设计制造及其自动化</td>
+                            <td>理工</td>
+                            <td>四年</td>
+                            <td>85</td>
+                            <td>5500</td>
+                        </tr>
+                        <tr>
+                            <td>地质工程</td>
+                            <td>理工</td>
+                            <td>四年</td>
+                            <td>70</td>
+                            <td>5500</td>
+                        </tr>
+                        <tr>
+                            <td>会计学</td>
+                            <td>文史/理工</td>
+                            <td>四年</td>
+                            <td>60</td>
+                            <td>4800</td>
+                        </tr>
+                        <tr>
+                            <td>经济学</td>
+                            <td>文史/理工</td>
+                            <td>四年</td>
+                            <td>50</td>
+                            <td>4800</td>
+                        </tr>
+                        <tr>
+                            <td>人工智能</td>
+                            <td>理工</td>
+                            <td>四年</td>
+                            <td>60</td>
+                            <td>5500</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 历年分数线 ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h3>📈 历年录取分数线</h3>
+                <p>近三年河南省各批次录取最低分参考</p>
+            </div>
+            <div class="score-grid">
+                <div class="score-card">
+                    <h4>📘 理科一本线</h4>
+                    <div class="score-row">
+                        <span class="year">2025 年</span>
+                        <span class="score">546 分</span>
+                    </div>
+                    <div class="score-row">
+                        <span class="year">2024 年</span>
+                        <span class="score">538 分</span>
+                    </div>
+                    <div class="score-row">
+                        <span class="year">2023 年</span>
+                        <span class="score">530 分</span>
+                    </div>
+                </div>
+                <div class="score-card">
+                    <h4>📙 文科一本线</h4>
+                    <div class="score-row">
+                        <span class="year">2025 年</span>
+                        <span class="score">558 分</span>
+                    </div>
+                    <div class="score-row">
+                        <span class="year">2024 年</span>
+                        <span class="score">552 分</span>
+                    </div>
+                    <div class="score-row">
+                        <span class="year">2023 年</span>
+                        <span class="score">545 分</span>
+                    </div>
+                </div>
+                <div class="score-card">
+                    <h4>📗 理科二本线</h4>
+                    <div class="score-row">
+                        <span class="year">2025 年</span>
+                        <span class="score">498 分</span>
+                    </div>
+                    <div class="score-row">
+                        <span class="year">2024 年</span>
+                        <span class="score">492 分</span>
+                    </div>
+                    <div class="score-row">
+                        <span class="year">2023 年</span>
+                        <span class="score">485 分</span>
+                    </div>
+                </div>
+                <div class="score-card">
+                    <h4>📕 文科二本线</h4>
+                    <div class="score-row">
+                        <span class="year">2025 年</span>
+                        <span class="score">512 分</span>
+                    </div>
+                    <div class="score-row">
+                        <span class="year">2024 年</span>
+                        <span class="score">505 分</span>
+                    </div>
+                    <div class="score-row">
+                        <span class="year">2023 年</span>
+                        <span class="score">498 分</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 招生政策 ===== -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h3>📜 招生政策</h3>
+                <p>了解招生政策，科学填报志愿</p>
+            </div>
+            <div class="policy-list">
+                <div class="policy-item">
+                    <div class="icon">📄</div>
+                    <div class="info">
+                        <h4>华北水利水电大学2026年招生章程</h4>
+                        <p>涵盖学校概况、招生计划、录取规则、收费标准等</p>
+                    </div>
+                </div>
+                <div class="policy-item">
+                    <div class="icon">🎯</div>
+                    <div class="info">
+                        <h4>农村贫困地区专项计划招生政策</h4>
+                        <p>面向农村和脱贫地区学生的专项招生计划</p>
+                    </div>
+                </div>
+                <div class="policy-item">
+                    <div class="icon">🌟</div>
+                    <div class="info">
+                        <h4>优秀新生奖学金政策</h4>
+                        <p>高考成绩优异的新生可获最高50000元奖学金</p>
+                    </div>
+                </div>
+                <div class="policy-item">
+                    <div class="icon">🔄</div>
+                    <div class="info">
+                        <h4>转专业政策</h4>
+                        <p>入学后符合条件的学生可申请转专业</p>
+                    </div>
+                </div>
+                <div class="policy-item">
+                    <div class="icon">🏠</div>
+                    <div class="info">
+                        <h4>学生资助政策体系</h4>
+                        <p>奖、贷、助、补、减多位一体的资助体系</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 常见问题 ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h3>❓ 常见问题</h3>
+                <p>解答考生和家长最关心的问题</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Q：学校的办学层次和性质是什么？</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        华北水利水电大学是公办全日制普通高等学校，是水利部与河南省共建高校、河南省特色骨干大学建设高校，具有学士、硕士、博士完整的人才培养体系。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Q：2026年招生计划是多少？在哪些省份招生？</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        2026年我校计划招收本科生5800人，面向全国31个省（自治区、直辖市）招生，具体分省计划以各省招生考试机构公布为准。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Q：学校的录取原则是什么？</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        按照"分数优先、遵循志愿"的原则进行录取。对投档分数相同的考生，按语文、数学、外语听力成绩依次排序录取。对于实行平行志愿的省份，按照"分数优先、遵循志愿"的原则投档。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Q：入学后是否可以转专业？</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        可以。学校实行灵活的转专业政策，大一学年结束后，符合条件的学生可申请转专业。转专业比例一般不超过本专业人数的15%，具体以学校当年转专业工作通知为准。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Q：学校有哪些奖助学金政策？</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        学校建立了完善的奖助学金体系，包括国家奖学金（8000元/年）、国家励志奖学金（5000元/年）、国家助学金（平均3300元/年）、学校优秀学生奖学金，以及各类社会捐赠奖助学金。家庭经济困难学生还可申请国家助学贷款和勤工助学岗位。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Q：学校毕业生的就业情况如何？</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        学校毕业生就业率连续多年保持在93%以上，被评为"河南省高校毕业生就业工作先进集体"。毕业生主要就业于水利、电力、建筑、IT、制造等行业，深受用人单位好评。学校与4000余家企事业单位建立了稳定的校企合作关系。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 联系方式 ===== -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h3>📞 联系我们</h3>
+                <p>如有任何招生疑问，欢迎通过以下方式咨询</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="icon">📞</div>
+                    <h4>招生咨询电话</h4>
+                    <p>0371-8888-6666</p>
+                    <p>0371-8888-6667</p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">📧</div>
+                    <h4>招生咨询邮箱</h4>
+                    <p>zhaosheng@ncwu.edu.cn</p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">🌐</div>
+                    <h4>招生信息网</h4>
+                    <p>zs.ncwu.edu.cn</p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">📍</div>
+                    <h4>招生办公室地址</h4>
+                    <p>河南省郑州市金水东路136号</p>
+                    <p>华北水利水电大学招生办公室</p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">💬</div>
+                    <h4>官方微信公众号</h4>
+                    <p>华北水利水电大学招生办</p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">🏫</div>
+                    <h4>校园开放日</h4>
+                    <p>每周六、周日（节假日除外）</p>
+                    <p>欢迎考生和家长来校参观咨询</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 页脚 ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>联系我们</h4>
+                    <p>📍 河南省郑州市金水东路136号</p>
+                    <p>📞 0371-8888-6666</p>
+                    <p>📧 admin@ncwu.edu.cn</p>
+                    <p>🌐 www.ncwu.edu.cn</p>
+                </div>
+                <div class="footer-col">
+                    <h4>快速链接</h4>
+                    <a href="#">招生信息网</a>
+                    <a href="#">就业指导中心</a>
+                    <a href="#">网络教学平台</a>
+                    <a href="#">校友会</a>
+                </div>
+                <div class="footer-col">
+                    <h4>教学资源</h4>
+                    <a href="#">图书馆</a>
+                    <a href="#">教务管理系统</a>
+                    <a href="#">研究生院</a>
+                    <a href="#">继续教育</a>
+                </div>
+                <div class="footer-col">
+                    <h4>关于我们</h4>
+                    <a href="#">学校简介</a>
+                    <a href="#">组织机构</a>
+                    <a href="#">校园地图</a>
+                    <a href="#">人才招聘</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                Copyright © 2026 华北水利水电大学 All Rights Reserved. 豫ICP备XXXXXXXX号
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== 回到顶部 ===== -->
+    <button class="back-top" id="backTop" onclick="scrollToTop()">↑</button>
+
+    <!-- ===== JavaScript ===== -->
+    <script src="pro2.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华北水利水电大学 - 官方网站</title>
+    <style>
+        /* ===== 全局重置 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== 顶部栏 ===== */
+        .top-bar {
+            background: #1a3a6b;
+            color: #fff;
+            font-size: 14px;
+            padding: 8px 0;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar a {
+            color: #ddd;
+            margin-left: 18px;
+            transition: color 0.3s;
+        }
+
+        .top-bar a:hover {
+            color: #fff;
+        }
+
+        /* ===== 导航栏 ===== */
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1a3a6b, #2d6ab4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            color: #1a3a6b;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-menu a {
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #444;
+            transition: all 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: #1a3a6b;
+            color: #fff;
+        }
+
+        /* 移动端汉堡菜单 */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: #1a3a6b;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* ===== Hero Banner ===== */
+        .hero {
+            background: linear-gradient(135deg, #003366 0%, #1a5276 50%, #2e86c1 100%);
+            color: #fff;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+            animation: heroGlow 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(10%, 10%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 14px 40px;
+            background: #fff;
+            color: #003366;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== 快速入口 ===== */
+        .quick-links {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .quick-links .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .quick-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .quick-card .icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .quick-card h4 {
+            font-size: 16px;
+            color: #003366;
+        }
+
+        /* ===== 通用区块 ===== */
+        .section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h3 {
+            font-size: 34px;
+            color: #003366;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: #2e86c1;
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #888;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        /* ===== 关于学校 ===== */
+        .about {
+            background: #fff;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 16px;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .num {
+            font-size: 36px;
+            font-weight: 700;
+            color: #003366;
+        }
+
+        .stat-item .label {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, #d4e6f1, #a9cce3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #003366;
+            font-size: 18px;
+        }
+
+        /* ===== 通知公告 ===== */
+        .news {
+            background: #f8f9fa;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 25px;
+        }
+
+        .news-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-card .news-img {
+            height: 200px;
+            background: linear-gradient(135deg, #1a5276, #2e86c1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 36px;
+        }
+
+        .news-card .news-body {
+            padding: 22px;
+        }
+
+        .news-card .news-date {
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        .news-card .news-tag {
+            display: inline-block;
+            padding: 2px 12px;
+            background: #d4e6f1;
+            color: #003366;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .news-card h4 {
+            font-size: 18px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .news-card p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* ===== 院系设置 ===== */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .dept-card {
+            background: #fff;
+            border: 2px solid #eef2f7;
+            border-radius: 12px;
+            padding: 30px 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .dept-card:hover {
+            border-color: #2e86c1;
+            box-shadow: 0 8px 24px rgba(46, 134, 193, 0.12);
+        }
+
+        .dept-card .dept-icon {
+            font-size: 44px;
+            margin-bottom: 16px;
+        }
+
+        .dept-card h4 {
+            font-size: 18px;
+            color: #003366;
+            margin-bottom: 10px;
+        }
+
+        .dept-card p {
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* ===== 校园生活 ===== */
+        .gallery {
+            background: #f8f9fa;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            height: 240px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item .gallery-bg {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover .gallery-bg {
+            transform: scale(1.08);
+        }
+
+        .gallery-item .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #fff;
+        }
+
+        /* ===== 页脚 ===== */
+        .footer {
+            background: #003366;
+            color: #ddd;
+            padding: 60px 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: #2e86c1;
+            border-radius: 2px;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            font-size: 14px;
+            line-height: 2.2;
+            color: #bbb;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 14px;
+            color: #999;
+        }
+
+        /* ===== 回到顶部 ===== */
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            background: #003366;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            z-index: 99;
+        }
+
+        .back-top:hover {
+            background: #1a5276;
+            transform: translateY(-3px);
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-menu.open {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-stats {
+                justify-content: center;
+            }
+
+            .section-title h3 {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 26px;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .logo-text h1 {
+                font-size: 18px;
+            }
+
+            .logo-text span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 顶部工具栏 ===== -->
+    <div class="top-bar">
+        <div class="container">
+            <span>📞 招生咨询：0371-8888-6666</span>
+            <div>
+                <a href="#">校园邮箱</a>
+                <a href="#">校园门户</a>
+                <a href="#">EN</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 导航栏 ===== -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">华</div>
+                <div class="logo-text">
+                    <h1>华北水利水电大学</h1>
+                    <span>North China University of Water Resources and Electric Power</span>
+                </div>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" class="active">首页</a>
+                <a href="#">学校概况</a>
+                <a href="pro.html">院系设置</a>
+                <a href="pro2.html">招生就业</a>
+                <a href="#">新闻中心</a>
+                <a href="#">校园文化</a>
+                <a href="#">联系我们</a>
+            </nav>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Hero Banner ===== -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>华北水利水电大学 · 情系水利 自强不息</h2>
+            <p>
+                始建于1951年，是水利部与河南省共建、以河南省管理为主的高校，
+                是全国首批硕士学位授予权单位，是一所以水利水电为特色、多学科协调发展的综合性大学。
+            </p>
+            <a href="pro5.html" class="hero-btn">了解更多 →</a>
+        </div>
+    </section>
+
+    <!-- ===== 快速入口 ===== -->
+    <section class="quick-links">
+        <div class="container">
+            <a href="pro2.html" style="text-decoration: none; color: inherit;">
+                <div class="quick-card">
+                    <div class="icon">📖</div>
+                    <h4>招生信息</h4>
+                </div>
+            </a>
+            <a href="pro.html" style="text-decoration: none; color: inherit;">
+                <div class="quick-card">
+                    <div class="icon">🏫</div>
+                    <h4>院系设置</h4>
+                </div>
+            </a>
+            <a href="pro4.html" style="text-decoration: none; color: inherit;">
+                <div class="quick-card">
+                    <div class="icon">📅</div>
+                    <h4>校历查询</h4>
+                </div>
+            </a>
+            <a href="pro3.html" style="text-decoration: none; color: inherit;">
+                <div class="quick-card">
+                    <div class="icon">📚</div>
+                    <h4>图书馆</h4>
+                </div>
+            </a>
+            <div class="quick-card">
+                <div class="icon">🗺️</div>
+                <h4>校园导览</h4>
+            </div>
+            <div class="quick-card">
+                <div class="icon">📞</div>
+                <h4>联系我们</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 关于学校 ===== -->
+    <section class="section about">
+        <div class="container">
+            <div class="section-title">
+                <h3>关于华水</h3>
+                <p>勤奋、严谨、求实、创新</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        华北水利水电大学坐落于河南省郑州市，是水利部与河南省共建高校、
+                        河南省特色骨干大学建设高校。学校以水利水电为特色，工、理、管、经、文、法、艺等多学科协调发展。
+                    </p>
+                    <p>
+                        学校设有水利学院、地球科学与工程学院、机械学院、电力学院等
+                        24个教学单位，拥有68个本科专业，4个博士学位授权一级学科，
+                        38个硕士学位授权一级学科。现有全日制在校生29000余人。
+                    </p>
+                    <p>
+                        学校秉承"勤奋、严谨、求实、创新"的校训，
+                        坚持"情系水利、自强不息"的办学精神，为国家培养了40余万名高素质人才。
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="num">68</div>
+                            <div class="label">本科专业</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="num">38</div>
+                            <div class="label">硕士点</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="num">4</div>
+                            <div class="label">博士点</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="num">29000+</div>
+                            <div class="label">在校生</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-image-placeholder">
+                        🏛️ 校园俯瞰图
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 通知公告 ===== -->
+    <section class="section news">
+        <div class="container">
+            <div class="section-title">
+                <h3>新闻 · 公告</h3>
+                <p>第一时间了解校园动态</p>
+            </div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-img">📰</div>
+                    <div class="news-body">
+                        <span class="news-date">📅 2026-06-28</span>
+                        <span class="news-tag">通知</span>
+                        <h4>关于2026年暑假放假安排的通知</h4>
+                        <p>根据学校校历安排，现将2026年暑假放假有关事项通知如下...</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img">🏆</div>
+                    <div class="news-body">
+                        <span class="news-date">📅 2026-06-25</span>
+                        <span class="news-tag">荣誉</span>
+                        <h4>我校在2026年全国大学生创新创业大赛中再创佳绩</h4>
+                        <p>我校参赛团队荣获国家级金奖2项、银奖5项，创历史最好成绩...</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img">🎓</div>
+                    <div class="news-body">
+                        <span class="news-date">📅 2026-06-20</span>
+                        <span class="news-tag">招生</span>
+                        <h4>华北水利水电大学2026年本科招生章程发布</h4>
+                        <p>面向全国31个省（自治区、直辖市）计划招收本科生6800人...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 院系设置 ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h3>院系设置</h3>
+                <p>以水利水电为特色，多学科协调发展</p>
+            </div>
+            <div class="dept-grid">
+                <a href="pro.html#shuili" style="text-decoration: none; color: inherit;">
+                    <div class="dept-card">
+                        <div class="dept-icon">🌊</div>
+                        <h4>水利学院</h4>
+                        <p>水利水电工程 · 港口航道与海岸工程</p>
+                    </div>
+                </a>
+                <a href="pro.html#diqiu" style="text-decoration: none; color: inherit;">
+                    <div class="dept-card">
+                        <div class="dept-icon">🌍</div>
+                        <h4>地球科学与工程学院</h4>
+                        <p>地质工程 · 测绘工程 · 土木工程</p>
+                    </div>
+                </a>
+                <a href="pro.html#jixie" style="text-decoration: none; color: inherit;">
+                    <div class="dept-card">
+                        <div class="dept-icon">⚙️</div>
+                        <h4>机械学院</h4>
+                        <p>机械设计制造 · 车辆工程 · 智能制造</p>
+                    </div>
+                </a>
+                <a href="pro.html#dianli" style="text-decoration: none; color: inherit;">
+                    <div class="dept-card">
+                        <div class="dept-icon">💡</div>
+                        <h4>电力学院</h4>
+                        <p>电气工程 · 能源与动力工程 · 自动化</p>
+                    </div>
+                </a>
+                <a href="pro.html#xinxi" style="text-decoration: none; color: inherit;">
+                    <div class="dept-card">
+                        <div class="dept-icon">💻</div>
+                        <h4>信息工程学院</h4>
+                        <p>计算机科学 · 软件工程 · 人工智能</p>
+                    </div>
+                </a>
+                <a href="pro.html#guanli" style="text-decoration: none; color: inherit;">
+                    <div class="dept-card">
+                        <div class="dept-icon">📊</div>
+                        <h4>管理与经济学院</h4>
+                        <p>会计学 · 经济学 · 物流管理</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 校园生活 ===== -->
+    <section class="section gallery">
+        <div class="container">
+            <div class="section-title">
+                <h3>校园生活</h3>
+                <p>丰富多彩的校园文化</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-bg" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <div class="gallery-placeholder">📚</div>
+                    </div>
+                    <div class="gallery-overlay">图书馆</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-bg" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <div class="gallery-placeholder">🏃</div>
+                    </div>
+                    <div class="gallery-overlay">运动会</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-bg" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <div class="gallery-placeholder">🎭</div>
+                    </div>
+                    <div class="gallery-overlay">艺术节</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-bg" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <div class="gallery-placeholder">🔬</div>
+                    </div>
+                    <div class="gallery-overlay">实验室</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 页脚 ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>联系我们</h4>
+                    <p>📍 河南省郑州市金水东路136号</p>
+                    <p>📞 0371-8888-6666</p>
+                    <p>📧 admin@ncwu.edu.cn</p>
+                    <p>🌐 www.ncwu.edu.cn</p>
+                </div>
+                <div class="footer-col">
+                    <h4>快速链接</h4>
+                    <a href="#">招生信息网</a>
+                    <a href="#">就业指导中心</a>
+                    <a href="#">网络教学平台</a>
+                    <a href="#">校友会</a>
+                </div>
+                <div class="footer-col">
+                    <h4>教学资源</h4>
+                    <a href="pro3.html">图书馆</a>
+                    <a href="#">教务管理系统</a>
+                    <a href="#">研究生院</a>
+                    <a href="#">继续教育</a>
+                </div>
+                <div class="footer-col">
+                    <h4>关于我们</h4>
+                    <a href="#">学校简介</a>
+                    <a href="#">组织机构</a>
+                    <a href="#">校园地图</a>
+                    <a href="#">人才招聘</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                Copyright © 2026 华北水利水电大学 All Rights Reserved. 豫ICP备XXXXXXXX号
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== 回到顶部 ===== -->
+    <button class="back-top" id="backTop" onclick="scrollToTop()">↑</button>
+
+    <!-- ===== JavaScript ===== -->
+    <script src="main.js"></script>
+
+</body>
+</html>

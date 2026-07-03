@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华北水利水电大学图书馆</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+      background: #f0f4f8;
+      color: #1e3a5f;
+      line-height: 1.6;
+    }
+
+    /* 头部 */
+    .header {
+      background: linear-gradient(135deg, #0b3d6b, #1a5b9c);
+      color: white;
+      padding: 35px 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+    .header .logo {
+      font-size: 3.5rem;
+      margin-bottom: 5px;
+    }
+    .header h1 {
+      font-size: 2.5rem;
+      letter-spacing: 3px;
+      margin: 5px 0;
+    }
+    .header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    /* 返回链接 */
+    .back-link {
+      display: inline-block;
+      margin: 20px 30px;
+      color: #0b3d6b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 卡片网格 */
+    .container {
+      max-width: 1000px;
+      margin: 30px auto 60px;
+      padding: 0 25px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 35px 20px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      border-bottom: 4px solid transparent;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 22px 40px rgba(0,0,0,0.12);
+      border-bottom-color: #d4a017;
+    }
+    .card .icon { font-size: 3.5rem; margin-bottom: 15px; }
+    .card h3 { font-size: 1.7rem; margin-bottom: 10px; color: #0b3d6b; }
+    .card p { color: #4a6279; }
+
+    /* 弹窗 */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: white;
+      max-width: 650px;
+      width: 90%;
+      border-radius: 24px;
+      padding: 40px 35px;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      animation: slideUp 0.35s ease;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px; right: 22px;
+      font-size: 2.2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #888;
+    }
+    .modal-close:hover { color: #0b3d6b; }
+    .modal h2 {
+      font-size: 2rem;
+      color: #0b3d6b;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #d4a017;
+      padding-bottom: 10px;
+    }
+    .detail-item { margin-bottom: 20px; }
+    .detail-item strong {
+      display: block;
+      font-size: 1.2rem;
+      color: #1a5b9c;
+      margin-bottom: 6px;
+    }
+    .detail-item span,
+    .detail-item li {
+      color: #2c3e50;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .modal ul { padding-left: 20px; margin-top: 8px; }
+    .modal ul li { margin-bottom: 6px; }
+
+    .footer {
+      background: #0b3d6b;
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">📚</div>
+    <h1>华北水利水电大学图书馆</h1>
+    <p>书香华水 · 智慧殿堂</p >
+  </header>
+
+  <a href="project.html" class="back-link">← 返回首页</a>
+
+  <div class="container">
+    <div class="card-grid">
+      <div class="card" data-modal="intro">
+        <div class="icon">🏛️</div>
+        <h3>图书馆简介</h3>
+        <p>馆舍风貌与历史沿革</p >
+      </div>
+      <div class="card" data-modal="time">
+        <div class="icon">🕒</div>
+        <h3>开馆时间</h3>
+        <p>各区域开放安排</p >
+      </div>
+      <div class="card" data-modal="collection">
+        <div class="icon">📖</div>
+        <h3>馆藏资源</h3>
+        <p>纸电资源与服务</p >
+      </div>
+      <div class="card" data-modal="rule">
+        <div class="icon">📋</div>
+        <h3>借阅规则</h3>
+        <p>借书数量与期限</p >
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：图书馆简介 -->
+  <div class="modal" id="modal-intro">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2>🏛️ 图书馆简介</h2>
+      <div class="detail-item">
+        <strong>馆舍概况</strong>
+        <span>华北水利水电大学图书馆由花园校区图书馆和龙子湖校区图书馆组成，总建筑面积约5.2万平方米，阅览座位5000余个。</span>
+      </div>
+      <div class="detail-item">
+        <strong>历史沿革</strong>
+        <span>始建于1951年，历经北京水利学校图书室、北京水利水电学院图书馆等阶段，2013年随学校更名而改为现名。</span>
+      </div>
+      <div class="detail-item">
+        <strong>服务理念</strong>
+        <span>秉承“读者第一、服务育人”的宗旨，实行藏、借、阅、咨一体化的大开间服务模式，周开馆时间超过100小时。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：开馆时间 -->
+  <div class="modal" id="modal-time">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2>🕒 开馆时间</h2>
+      <div class="detail-item">
+        <strong>主馆（龙子湖校区）</strong>
+        <ul>
+          <li>周一至周日：07:00 - 22:30</li>
+          <li>法定节假日另行通知</li>
+        </ul>
+      </div>
+      <div class="detail-item">
+        <strong>花园校区分馆</strong>
+        <ul>
+          <li>周一至周日：08:00 - 21:30</li>
+          <li>周三下午闭馆（业务学习）</li>
+        </ul>
+      </div>
+      <div class="detail-item">
+        <strong>电子资源</strong>
+        <span>24小时全天候开放，校外可通过VPN访问。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：馆藏资源 -->
+  <div class="modal" id="modal-collection">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2>📖 馆藏资源</h2>
+      <div class="detail-item">
+        <strong>纸质资源</strong>
+        <span>累计藏书260余万册，其中水利水电、地质、土木建筑类文献为特色馆藏，中外文期刊1500余种。</span>
+      </div>
+      <div class="detail-item">
+        <strong>电子资源</strong>
+        <span>拥有CNKI、万方、Web of Science、EI等中外文数据库60余个，电子图书180余万册，电子期刊4万余种。</span>
+      </div>
+      <div class="detail-item">
+        <strong>特色服务</strong>
+        <span>提供科技查新、查收查引、文献传递、信息素养教育等服务，设有“水文化文献中心”特色书库。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：借阅规则 -->
+  <div class="modal" id="modal-rule">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2>📋 借阅规则</h2>
+      <div class="detail-item">
+        <strong>借书数量</strong>
+        <span>本科生限借10册，研究生限借15册，教职工限借20册。</span>
+      </div>
+      <div class="detail-item">
+        <strong>借阅期限</strong>
+        <span>普通图书借期60天，可续借一次（30天）；热门书借期30天，不可续借。</span>
+      </div>
+      <div class="detail-item">
+        <strong>违规处理</strong>
+        <span>逾期按0.10元/册/天收取滞纳金；遗失图书需按原价3-5倍赔偿或购买相同正版图书。</span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    © 2026 华北水利水电大学图书馆 版权所有 | 郑州市金水东路136号（龙子湖校区）
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
